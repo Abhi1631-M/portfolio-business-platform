@@ -50,6 +50,17 @@ portfolio-business-platform/
 5. **Phase 5 — Inquiry Workflow & Protected Admin Inbox:** Validation, durable persistence, reference numbers, retryable outbox emails, rate controls, and admin inbox.
 6. **Phase 6 — Launch Readiness:** End-to-end checks, accessibility/SEO verification, backups, monitoring, and rollback plan.
 
+## Local Services (Docker)
+
+1. Copy `.env.example` to `.env` for local development (`.env` is git-ignored).
+2. Start local PostgreSQL and Mailpit:
+   ```powershell
+   docker compose up -d --wait
+   ```
+3. Local endpoints:
+   - **PostgreSQL:** `localhost:5433` (`portfolio_db`, user `portfolio_user`) — host port `5433` avoids colliding with a native PostgreSQL service on `5432`.
+   - **Mailpit SMTP / UI:** `localhost:1025` (SMTP) and `http://localhost:8025` (web inbox).
+
 ## Documentation
 
 - [V1 Product Brief](docs/requirements/v1-product-brief.md)
